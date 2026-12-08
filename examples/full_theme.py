@@ -1,23 +1,26 @@
-"""One theme for all tuner screens. GAME and Settings remain built in."""
+
+"""FJR Dark Minimal - Lime Green Edition"""
+
 FONT = None
 FONT_SIZE = 44
-CLEAR_COLOR = "#f7f4eb"
-FOREGROUND_COLOR = "#c5c9c5"
-IN_TUNE_COLOR = "#248a61"
-OFF_TUNE_COLOR = "#e26d39"
-INK = "#233c46"
+
+CLEAR_COLOR = "#080A0C"
+FOREGROUND_COLOR = "#252B30"
+IN_TUNE_COLOR = "#B6F23A"
+OFF_TUNE_COLOR = "#89947D"
+INK = "#F2F4F5"
 
 
 def draw_header(ui, state):
     ui.text(state.status, x=2, y=3, width=54, height=7, color=INK)
-    ui.page_dots(x=56, y=5, width=16, height=3, color=INK)
+    ui.page_dots(x=56, y=5, width=16, height=3, color=IN_TUNE_COLOR)
     ui.text(state.a4, x=94, y=3, width=32, height=7, align="right", color=INK)
 
 
 def draw_footer(ui, state):
-    ui.text(state.path, x=2, y=146, width=40, height=7, color=INK)
+    ui.text(state.path, x=2, y=146, width=40, height=7, color=OFF_TUNE_COLOR)
     ui.text(state.mute, x=44, y=146, width=40, height=7, align="center", color=INK)
-    ui.text(state.audio, x=86, y=146, width=40, height=7, align="right", color=INK)
+    ui.text(state.audio, x=86, y=146, width=40, height=7, align="right", color=OFF_TUNE_COLOR)
 
 
 def draw_tune(ui, state):
@@ -37,16 +40,16 @@ def draw_poly(ui, state):
 
 def draw_meter(ui, state):
     ui.level_meter(x=8, y=21, width=112, height=5)
-    ui.waveform(x=8, y=35, width=112, height=36, color=INK)
+    ui.waveform(x=8, y=35, width=112, height=36, color=IN_TUNE_COLOR)
     ui.spectrum(x=8, y=85, width=112, height=44)
     ui.text(state.peak_db, x=8, y=133, width=48, height=7, color=INK)
-    ui.text(state.input, x=58, y=133, width=62, height=7, align="right", color=INK)
+    ui.text(state.input, x=58, y=133, width=62, height=7, align="right", color=OFF_TUNE_COLOR)
 
 
 def draw_boot(ui, state):
     if state.boot_frame >= 2:
-        ui.text("SKYTUNER", x=4, y=56, width=120, height=21,
-                font="large", align="center", color=INK)
+        ui.text("FJR", x=4, y=56, width=120, height=21,
+                font="large", align="center", color=IN_TUNE_COLOR)
     if state.boot_frame >= 10:
         ui.text("READY TO PLAY", x=8, y=94, width=112, height=7,
                 align="center", color=INK)
