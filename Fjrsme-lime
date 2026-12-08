@@ -1,0 +1,100 @@
+"""FJR Industrial Dark Minimal - Lime Edition
+LIVTRA SkyTuner UI Toolkit theme.
+Save this file as fjr_dark_minimal_lime.py inside the skytuner-ui folder.
+"""
+
+FONT = None
+FONT_SIZE = 44
+
+# Shared palette
+CLEAR_COLOR = "#080A0C"       # deep black background
+FOREGROUND_COLOR = "#596168"  # inactive elements
+IN_TUNE_COLOR = "#B6F23A"      # lime green
+OFF_TUNE_COLOR = "#A8B28F"     # muted lime/gray for off-tune
+
+INK = "#F2F4F5"               # primary text
+MUTED = "#777F87"             # secondary text
+PANEL = "#15191D"             # subtle panel tone
+GRID = "#252B30"              # separators
+
+def draw_header(ui, state):
+    # Header area: y=0..15
+    ui.rect(x=0, y=0, width=128, height=1, color=GRID)
+    ui.text("FJR", x=4, y=4, width=38, height=7,
+            color=INK)
+    ui.page_dots(x=56, y=5, width=16, height=4, color=MUTED)
+    ui.text(state.status, x=78, y=4, width=46, height=7,
+            align="right", color=IN_TUNE_COLOR)
+    ui.rect(x=0, y=15, width=128, height=1, color=IN_TUNE_COLOR)
+
+def draw_footer(ui, state):
+    # Footer area: y=144..159
+    ui.rect(x=0, y=144, width=128, height=1, color=GRID)
+    ui.text(state.path, x=3, y=149, width=42, height=7,
+            color=IN_TUNE_COLOR)
+    ui.text(state.mute, x=45, y=149, width=30, height=7,
+            align="center", color=MUTED)
+    ui.text(state.audio, x=78, y=149, width=47, height=7,
+            align="right", color=INK)
+
+def draw_tune(ui, state):
+    # Main tuning screen: y=16..143
+    ui.text("TUNING", x=4, y=20, width=120, height=7,
+            color=MUTED)
+    ui.tuning_meter(state.cents, x=8, y=34, width=112, height=9,
+                    style="needle", range_cents=50)
+
+    ui.text(state.note, x=64, y=58, width=112, height=40,
+            font="custom_note_font", align="center",
+            color=IN_TUNE_COLOR if state.in_tune else OFF_TUNE_COLOR)
+
+    ui.text(state.cents_text, x=18, y=108, width=62, height=14,
+            font="medium", align="center", color=INK)
+    ui.text("CENTS", x=84, y=112, width=36, height=7,
+            color=MUTED)
+
+    ui.rect(x=8, y=129, width=112, height=1, color=GRID)
+    if state.in_tune:
+        ui.text("IN TUNE", x=8, y=133, width=112, height=7,
+                align="center", color=IN_TUNE_COLOR)
+    if state.flat:
+        ui.text("FLAT", x=8, y=133, width=112, height=7,
+                align="center", color=OFF_TUNE_COLOR)
+    if state.sharp:
+        ui.text("SHARP", x=8, y=133, width=112, height=7,
+                align="center", color=OFF_TUNE_COLOR)
+
+def draw_poly(ui, state):
+    # Polyphonic tuning screen
+    ui.text("POLY TUNING", x=4, y=20, width=120, height=7,
+            color=MUTED)
+    ui.poly_strings(x=8, y=43, width=112, height=78, style="bars")
+    ui.rect(x=8, y=129, width=112, height=1, color=GRID)
+    ui.text("STRING STATUS", x=8, y=133, width=112, height=7,
+            align="center", color=IN_TUNE_COLOR)
+
+def draw_meter(ui, state):
+    # Input meter screen
+    ui.text("INPUT METER", x=4, y=20, width=120, height=7,
+            color=MUTED)
+    ui.level_meter(x=8, y=34, width=112, height=6)
+    ui.waveform(x=8, y=49, width=112, height=34, color=IN_TUNE_COLOR)
+    ui.spectrum(x=8, y=91, width=112, height=34)
+    ui.text(state.peak_db, x=8, y=132, width=48, height=7,
+            color=IN_TUNE_COLOR)
+    ui.text(state.input, x=58, y=132, width=62, height=7,
+            align="right", color=INK)
+
+def draw_boot(ui, state):
+    # Startup animation: frame count is controlled by SkyTuner firmware
+    ui.rect(x=8, y=48, width=112, height=1, color=GRID)
+    if state.boot_frame >= 2:
+        ui.text("FJR", x=4, y=61, width=120, height=21,
+                font="large", align="center", color=IN_TUNE_COLOR)
+    if state.boot_frame >= 7:
+        ui.text("INDUSTRIAL / MINIMAL", x=4, y=91, width=120, height=7,
+                align="center", color=INK)
+    if state.boot_frame >= 12:
+        ui.text("READY TO PLAY", x=8, y=108, width=112, height=7,
+                align="center", color=MUTED)
+    ui.progress(x=16, y=127, width=96, height=4, color=IN_TUNE_COLOR)
